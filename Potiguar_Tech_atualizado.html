@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Potiguar Tech | Assistência técnica de computadores</title>
+<meta name="description" content="Manutenção, formatação, Windows, Office e limpeza de computadores e notebooks. Monte seu orçamento e peça pelo WhatsApp.">
+<style>
+:root{
+  --bg:#f5f7fb;--surface:#fff;--text:#0f1b2d;--muted:#566377;--line:#e1e6ee;
+  --brand:#1877f2;--brand-d:#0d5ec7;--accent:#14b8a6;--hero1:#0b1f3f;--hero2:#123c7c;
+  --shadow:0 8px 28px rgba(15,27,45,.09);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b1220;--surface:#131c2e;--text:#e8eefb;--muted:#9aa8c2;--line:#25324b;--shadow:0 8px 28px rgba(0,0,0,.4);--hero1:#050d1d;--hero2:#0c2a5a}
+}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#131c2e;--text:#e8eefb;--muted:#9aa8c2;--line:#25324b;--shadow:0 8px 28px rgba(0,0,0,.4);--hero1:#050d1d;--hero2:#0c2a5a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero1);z-index:60}
+a{color:var(--brand)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:68px 0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:620px;margin:0 0 34px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;border:0;padding:13px 24px;border-radius:12px;font:600 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--brand-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.wa{background:#1fa855}.btn.wa:hover{background:#178a45}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--hero1);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+nav a{color:#cdd8ee;text-decoration:none;margin-left:22px;font-size:.95rem}
+nav a:hover{color:#fff}
+@media(max-width:720px){nav a:not(.btn){display:none}nav .btn{padding:9px 16px;margin-left:0}}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:84px 0 92px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:rgba(20,184,166,.18);color:#5eead4;padding:6px 14px;border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:#5eead4}
+.hero p{color:#c3d1ec;font-size:1.1rem;max-width:520px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.status{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px;backdrop-filter:blur(6px)}
+.status h3{margin:0 0 14px;font-size:1rem;color:#cdd8ee;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem}
+.dot{width:11px;height:11px;border-radius:50%;background:#94a3b8}
+.dot.on{background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.25)}
+.status ul{list-style:none;padding:0;margin:16px 0 0;color:#c3d1ec;font-size:.95rem}
+.status li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+
+/* benefits */
+.bens{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:-46px;position:relative}
+.ben{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.ben b{display:block;margin-bottom:4px}
+.ben span{color:var(--muted);font-size:.92rem}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand)}
+.ico{font-size:2rem;margin-bottom:10px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.from{margin-top:14px;font-weight:700;color:var(--brand)}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{position:relative;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;margin-bottom:12px}
+.step b{display:block;margin-bottom:4px}.step span{color:var(--muted);font-size:.93rem}
+
+/* quote */
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.quote{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+@media(max-width:860px){.quote{grid-template-columns:1fr}}
+.chips{display:grid;gap:10px}
+.chip{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg);transition:.15s}
+.chip:hover{border-color:var(--brand)}
+.chip:has(input:checked){border-color:var(--brand);background:rgba(24,119,242,.1)}
+.chip input{width:20px;height:20px;accent-color:var(--brand);margin:0}
+.chip span{flex:1;font-weight:600}.chip em{font-style:normal;color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;font-weight:700}
+.total strong{font-size:1.5rem;color:#5eead4}
+form.box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+input[type=text],input[type=tel],textarea{width:100%;padding:12px;margin-bottom:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.err{color:#e5484d;font-size:.85rem;margin:-8px 0 12px;display:none}
+.note{color:var(--muted);font-size:.82rem;margin:10px 0 0}
+
+.more{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 16px;border-radius:10px;font:600 .9rem inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.more:hover{background:var(--brand);color:#fff}
+.card .from{display:block}
+dialog{border:0;border-radius:20px;padding:0;width:calc(100% - 28px);max-width:640px;max-height:88vh;background:var(--surface);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(5,13,29,.65);backdrop-filter:blur(3px)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 14px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
+.dh h3{margin:0;font-size:1.3rem}.dh small{color:#9fc3ff}
+.x{background:rgba(255,255,255,.14);color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none}
+.x:hover{background:rgba(255,255,255,.28)}
+.tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;font:600 .93rem inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--brand);border-color:var(--brand)}
+.db{padding:20px 24px;overflow-y:auto}
+.db ol,.db ul{margin:0;padding:0;list-style:none}
+.db ol{counter-reset:p}
+.db li{position:relative;padding:0 0 14px 40px;color:var(--text)}
+.db ol li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.db ul li::before{content:"✔";position:absolute;left:4px;top:0;color:var(--accent);font-weight:700}
+.db li b{display:block}
+.db li span{color:var(--muted);font-size:.93rem}
+.df{padding:14px 24px 20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+
+/* contact */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.info .card:hover{transform:none}
+footer{background:var(--hero1);color:#9fb0cf;padding:36px 0;text-align:center;font-size:.9rem}
+footer a{color:#5eead4}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);text-decoration:none;font-size:1.7rem;transition:.2s}
+.fab:hover{transform:scale(1.1)}
+.rv{opacity:0;transform:translateY(22px);transition:.6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Destaque visível ao navegar com teclado */
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Menu lateral vertical acessível, aberto pelo botão de três barras */
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border:1px solid rgba(255,255,255,.35);border-radius:10px;background:transparent;color:#fff;
+  font-size:1.55rem;cursor:pointer;order:3}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:rgba(255,255,255,.14);outline:2px solid #5eead4;outline-offset:2px}
+.menu-overlay{position:fixed;inset:0;background:rgba(3,10,25,.58);z-index:70}
+.side-menu{position:fixed;z-index:80;inset:0 auto 0 0;width:min(310px,86vw);padding:22px;
+  background:var(--surface);color:var(--text);box-shadow:var(--shadow);transform:translateX(-105%);
+  transition:transform .25s ease;overflow-y:auto}
+.side-menu.is-open{transform:translateX(0)}
+.side-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;
+  border-bottom:1px solid var(--line);font-size:1.15rem}
+.side-close{width:40px;height:40px;border:0;border-radius:9px;background:var(--bg);
+  color:var(--text);font-size:1.2rem;cursor:pointer}
+.side-menu nav{display:grid;gap:8px;margin-top:18px}
+.side-menu nav a{display:block;margin:0;padding:12px 14px;border-radius:10px;color:var(--text);
+  text-decoration:none;font-weight:600}
+.side-menu nav a:hover,.side-menu nav a:focus-visible{background:var(--bg);color:var(--brand);outline:2px solid var(--brand)}
+body.menu-open{overflow:hidden}
+
+/* Janela de anúncio: o conteúdo principal do anúncio fica dentro do iFrame */
+.promo-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  padding:18px;background:rgba(3,10,25,.72)}
+.promo-backdrop[hidden],.menu-overlay[hidden]{display:none}
+.promo-window{width:min(520px,100%);background:var(--surface);color:var(--text);
+  border-radius:18px;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.45)}
+.promo-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:17px 20px;background:var(--hero1);color:#fff}
+.promo-heading h2{margin:3px 0 0;font-size:1.25rem}
+.promo-kicker{font-size:.72rem;letter-spacing:.08em;color:#5eead4;font-weight:700}
+.promo-close{width:38px;height:38px;flex:none;border:0;border-radius:50%;
+  background:rgba(255,255,255,.15);color:#fff;font-size:1.15rem;cursor:pointer}
+.promo-close:hover,.promo-close:focus-visible{background:rgba(255,255,255,.3);outline:2px solid #5eead4}
+.promo-frame{display:block;width:100%;height:265px;border:0;background:var(--hero1)}
+.promo-footnote{margin:0;padding:10px 16px;text-align:center;color:var(--muted);font-size:.78rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:721px){.nav{gap:16px}.nav nav{display:flex;align-items:center}}
+@media(max-width:720px){.menu-toggle{margin-left:auto}.nav nav{display:none}}
+@media(prefers-reduced-motion:reduce){.side-menu{transition:none}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo">POTIGUAR<span>TECH</span></a>
+    <!-- Botão acessível que abre e recolhe o menu lateral -->
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="Abrir menu de navegação" aria-controls="sideMenu"
+      aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#servicos">Serviços</a>
+      <a href="#como">Como funciona</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#faq">Dúvidas</a>
+      <a class="btn wa" href="#orcamento">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Fundo escurecido atrás do menu lateral; clicar nele também fecha o menu -->
+<div class="menu-overlay" id="menuOverlay" hidden></div>
+
+<!-- Menu vertical em coluna: alternativa moderna e responsiva aos frames antigos -->
+<aside class="side-menu" id="sideMenu" aria-label="Menu principal" aria-hidden="true">
+  <div class="side-menu-head">
+    <strong>Navegação</strong>
+    <button type="button" class="side-close" id="sideClose" aria-label="Fechar menu">✕</button>
+  </div>
+  <nav aria-label="Links das seções">
+    <a href="#topo">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#como">Como funciona</a>
+    <a href="#orcamento">Orçamento</a>
+    <a href="#faq">Dúvidas frequentes</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</aside>
+
+<main id="topo">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Assistência técnica em informática</span>
+      <h1>Seu computador <em>rápido</em> e funcionando de novo.</h1>
+      <p>Manutenção, formatação, Windows, Office e limpeza interna para computadores e notebooks, com preço claro e diagnóstico antes de qualquer serviço.</p>
+      <div class="cta">
+        <a class="btn wa" href="#orcamento">💬 Monte seu orçamento</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <aside class="status" aria-live="polite">
+      <h3>Atendimento hoje</h3>
+      <div class="pill"><i class="dot" id="dot"></i><span id="stxt">Verificando…</span></div>
+      <ul>
+        <li><span>Seg a sex</span><b>08:00 – 17:00</b></li>
+        <li><span>Sábado</span><b>08:00 – 12:00</b></li>
+        <li><span>Domingo</span><b>Fechado</b></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="bens rv">
+    <div class="ben"><b>🔍 Diagnóstico primeiro</b><span>Você sabe o problema e o valor antes de aprovar.</span></div>
+    <div class="ben"><b>💰 Preço transparente</b><span>Tabela fixa para os serviços mais comuns.</span></div>
+    <div class="ben"><b>🧪 Teste final</b><span>O equipamento é testado antes da entrega.</span></div>
+    <div class="ben"><b>📍 Atendimento local</b><span>Perto de você, para estudantes e pequenos negócios.</span></div>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="wrap">
+    <h2 class="rv">Nossos serviços</h2>
+    <p class="lead rv">Tudo o que seu computador precisa para estudar, trabalhar e se comunicar sem travar.</p>
+    <div class="grid">
+      <div class="card rv"><div class="ico">🛠️</div><h3>Manutenção</h3><p>Preventiva e corretiva em computadores e notebooks, com diagnóstico de falhas de hardware.</p><div class="from">Sob diagnóstico</div><button class="more" data-s="manut">Ver detalhes ➜</button></div>
+      <div class="card rv"><div class="ico">💾</div><h3>Formatação</h3><p>Computador lento ou cheio de problemas? Deixamos o sistema limpo e organizado.</p><div class="from">R$ 80,00</div><button class="more" data-s="format">Ver detalhes ➜</button></div>
+      <div class="card rv"><div class="ico">🪟</div><h3>Instalação do Windows</h3><p>Instalação, ativação e configuração completa do sistema.</p><div class="from">R$ 70,00</div><button class="more" data-s="win">Ver detalhes ➜</button></div>
+      <div class="card rv"><div class="ico">📦</div><h3>Microsoft Office</h3><p>Instalação e configuração do pacote Office para o seu trabalho e estudo.</p><div class="from">R$ 50,00</div><button class="more" data-s="office">Ver detalhes ➜</button></div>
+      <div class="card rv"><div class="ico">🧹</div><h3>Limpeza interna</h3><p>Remoção de poeira e verificação dos componentes para evitar superaquecimento.</p><div class="from">R$ 50,00</div><button class="more" data-s="limp">Ver detalhes ➜</button></div>
+      <div class="card rv"><div class="ico">⚙️</div><h3>Configuração</h3><p>Computador novo ou recém-formatado, pronto para usar do jeito certo.</p><div class="from">Sob consulta</div><button class="more" data-s="conf">Ver detalhes ➜</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="alt">
+  <div class="wrap">
+    <h2 class="rv">Como funciona o atendimento</h2>
+    <p class="lead rv">Quatro passos simples, sem surpresas.</p>
+    <div class="steps">
+      <div class="step rv"><b>Você conta o problema</b><span>Pelo WhatsApp ou no balcão.</span></div>
+      <div class="step rv"><b>Analisamos o equipamento</b><span>Identificamos as causas da falha.</span></div>
+      <div class="step rv"><b>Fazemos o serviço</b><span>Só depois da sua aprovação.</span></div>
+      <div class="step rv"><b>Testamos e entregamos</b><span>Tudo funcionando antes de você levar.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="orcamento">
+  <div class="wrap quote">
+    <div class="rv">
+      <h2>Monte seu orçamento</h2>
+      <p class="lead">Escolha os serviços, veja o total na hora e envie o pedido direto para o nosso WhatsApp.</p>
+      <div class="chips" id="chips">
+        <label class="chip"><input type="checkbox" data-n="Formatação" data-p="80"><span>Formatação</span><em>R$ 80,00</em></label>
+        <label class="chip"><input type="checkbox" data-n="Instalação do Windows" data-p="70"><span>Instalação do Windows</span><em>R$ 70,00</em></label>
+        <label class="chip"><input type="checkbox" data-n="Instalação do Office" data-p="50"><span>Instalação do Office</span><em>R$ 50,00</em></label>
+        <label class="chip"><input type="checkbox" data-n="Limpeza interna" data-p="50"><span>Limpeza interna</span><em>R$ 50,00</em></label>
+        <label class="chip"><input type="checkbox" data-n="Manutenção preventiva e corretiva" data-p="0"><span>Manutenção preventiva e corretiva</span><em>A combinar</em></label>
+        <label class="chip"><input type="checkbox" data-n="Diagnóstico de problemas de hardware" data-p="0"><span>Diagnóstico de problemas de hardware</span><em>A combinar</em></label>
+        <label class="chip"><input type="checkbox" data-n="Configuração de computadores" data-p="0"><span>Configuração de computadores</span><em>A combinar</em></label>
+      </div>
+      <div class="total"><span>Total estimado</span><strong id="tot">R$ 0,00</strong></div>
+      <p class="note">Itens marcados como “a combinar” são orçados após a análise do equipamento e não entram no total acima.</p>
+    </div>
+    <form class="box rv" id="form" novalidate>
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+      <div class="err" id="e-nome">Informe seu nome.</div>
+      <label for="tel">Telefone (opcional)</label>
+      <input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="(84) 90000-0000">
+      <label for="msg">Qual o problema do equipamento?</label>
+      <textarea id="msg" rows="4" placeholder="Ex.: o notebook está lento e desliga sozinho"></textarea>
+      <div class="err" id="e-srv">Escolha um serviço ou descreva o problema.</div>
+      <button class="btn wa" type="submit" style="width:100%;justify-content:center">💬 Enviar pelo WhatsApp</button>
+      <p class="note">Ao enviar, o WhatsApp abre com a mensagem pronta para você conferir.</p>
+    </form>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap" style="max-width:780px">
+    <h2 class="rv">Dúvidas frequentes</h2>
+    <p class="lead rv">Respostas rápidas para o que mais perguntam.</p>
+    <details class="rv"><summary>Quanto tempo leva a manutenção?</summary><p>Depende do problema. Após o diagnóstico informamos o prazo antes de iniciar o serviço.</p></details>
+    <details class="rv"><summary>Preciso levar o computador ou notebook?</summary><p>Sim, para a análise e o teste completo. Conte o problema antes pelo WhatsApp e já adiantamos a avaliação.</p></details>
+    <details class="rv"><summary>Atendem pequenos negócios?</summary><p>Sim. Atendemos estudantes, moradores, autônomos e pequenos negócios que dependem do computador no dia a dia.</p></details>
+    <details class="rv"><summary>Como sei o valor antes do serviço?</summary><p>Os serviços mais comuns têm tabela fixa, que você vê no orçamento acima. Para falhas de hardware, o valor é informado após o diagnóstico.</p></details>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2 class="rv">Venha nos visitar</h2>
+    <p class="lead rv">Fale com a gente ou passe aqui para uma avaliação.</p>
+    <div class="info">
+      <div class="card rv"><div class="ico">📍</div><h3>Localização</h3><p><a href="https://www.google.com.br/maps/place/Escola+Estadual+Monsenhor+Amancio+Ramalho/" target="_blank" rel="noopener">Rua do “hospício” — ver no mapa</a></p></div>
+      <div class="card rv"><div class="ico">📞</div><h3>Telefone</h3><p><a href="tel:40028922">4002-8922</a></p></div>
+      <div class="card rv"><div class="ico">📸</div><h3>Instagram</h3><p><a href="https://www.instagram.com/2tec_eemar/" target="_blank" rel="noopener">@2tec_eemar</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">POTIGUAR TECH</b><br>
+    Assistência de computadores — projeto fictício dos alunos do 2º Técnico da EEMAR.<br>
+    © 2026 POTIGUAR TECH
+  </div>
+</footer>
+
+<!-- Janela promocional com iFrame: o anúncio possui documento próprio e pode ser fechado -->
+<div class="promo-backdrop" id="promoPopup" hidden>
+  <section class="promo-window" role="dialog" aria-modal="true"
+    aria-labelledby="promoTitle" aria-describedby="promoDescription">
+    <div class="promo-heading">
+      <div>
+        <span class="promo-kicker">CONHEÇA NOSSO EMPREENDIMENTO</span>
+        <h2 id="promoTitle">Potiguar Tech</h2>
+      </div>
+      <button type="button" class="promo-close" id="promoClose" aria-label="Fechar anúncio">✕</button>
+    </div>
+    <p id="promoDescription" class="sr-only">Anúncio institucional da assistência técnica Potiguar Tech.</p>
+    <!-- O atributo title descreve o conteúdo do iFrame para leitores de tela.
+         srcdoc permite inserir uma página independente sem precisar criar outro arquivo. -->
+    <iframe class="promo-frame" title="Anúncio da Potiguar Tech"
+      srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang='pt-BR'&gt;&lt;head&gt;&lt;meta charset='UTF-8'&gt;&lt;meta name='viewport' content='width=device-width, initial-scale=1'&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:24px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#0b1f3f,#123c7c);color:white;text-align:center}h2{color:#5eead4;margin:8px 0}p{line-height:1.5;color:#e2eaff}.tag{display:inline-block;padding:6px 12px;border-radius:20px;background:#14b8a633;color:#5eead4;font-size:13px;font-weight:bold}.cta{display:inline-block;margin-top:8px;padding:11px 18px;border-radius:9px;background:#14b8a6;color:#06243c;text-decoration:none;font-weight:bold}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;span class='tag'&gt;ASSISTÊNCIA TÉCNICA&lt;/span&gt;&lt;h2&gt;Seu computador em boas mãos!&lt;/h2&gt;&lt;p&gt;Formatação, instalação do Windows e Office, manutenção e limpeza interna.&lt;/p&gt;&lt;p&gt;Faça seu orçamento e conte com a Potiguar Tech!&lt;/p&gt;&lt;a class='cta' href='#orcamento' target='_parent'&gt;Conheça nossos serviços&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;">
+    </iframe>
+    <p class="promo-footnote">Projeto fictício dos alunos do 2º Técnico da EEMAR.</p>
+  </section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><div><small id="dp"></small><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Fechar">✕</button></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="proc">Passo a passo</button>
+    <button class="tab" role="tab" data-t="inc">O que inclui</button>
+    <button class="tab" role="tab" data-t="dicas">Prazo e dicas</button>
+  </div>
+  <div class="db" id="db" role="tabpanel"></div>
+  <div class="df"><button class="btn wa" id="dadd">➕ Adicionar ao orçamento</button><button class="btn ghost" id="dcl" style="color:var(--text);border-color:var(--line)">Fechar</button></div>
+</dialog>
+
+<a class="fab" id="fab" href="#orcamento" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">💬</a>
+
+<script>
+
+/* MENU LATERAL: controla a abertura, o recolhimento e os atributos de acessibilidade */
+(function(){
+  var toggle = document.getElementById("menuToggle");
+  var menu = document.getElementById("sideMenu");
+  var overlay = document.getElementById("menuOverlay");
+  var close = document.getElementById("sideClose");
+  function setMenu(open){
+    menu.classList.toggle("is-open", open);
+    overlay.hidden = !open;
+    document.body.classList.toggle("menu-open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Recolher menu de navegação" : "Abrir menu de navegação");
+    if(open){ close.focus(); } else { toggle.focus(); }
+  }
+  toggle.addEventListener("click", function(){
+    setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  close.addEventListener("click", function(){ setMenu(false); });
+  overlay.addEventListener("click", function(){ setMenu(false); });
+  menu.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", function(){ setMenu(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
+  });
+})();
+
+/* ANÚNCIO EM iFrame: aparece alguns segundos após a abertura da página e pode ser fechado */
+(function(){
+  var popup = document.getElementById("promoPopup");
+  var close = document.getElementById("promoClose");
+  function hidePromo(){
+    popup.hidden = true;
+  }
+  close.addEventListener("click", hidePromo);
+  popup.addEventListener("click", function(e){
+    if(e.target === popup) hidePromo();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !popup.hidden) hidePromo();
+  });
+  window.setTimeout(function(){
+    popup.hidden = false;
+    close.focus();
+  }, 3500);
+})();
+
+/* TROQUE AQUI: número do WhatsApp com código do país e DDD, só dígitos (ex.: 5584900000000) */
+var WHATSAPP = "5584900000000";
+
+var $ = function(id){return document.getElementById(id)};
+var brl = function(n){return "R$ " + n.toFixed(2).replace(".", ",")};
+var boxes = document.querySelectorAll("#chips input");
+
+function selected(){
+  var list = [], total = 0, tbd = false;
+  boxes.forEach(function(b){ if(b.checked){ list.push(b.dataset.n); total += Number(b.dataset.p); if(Number(b.dataset.p) === 0) tbd = true; } });
+  return {list:list, total:total, tbd:tbd};
+}
+function updateTotal(){ var s = selected(); $("tot").textContent = brl(s.total) + (s.tbd ? " + a combinar" : ""); }
+boxes.forEach(function(b){ b.addEventListener("change", updateTotal); });
+
+function waLink(text){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
+$("fab").addEventListener("click", function(e){
+  e.preventDefault();
+  window.open(waLink("Olá! Vim pelo site da Potiguar Tech e gostaria de um atendimento."), "_blank", "noopener");
+});
+
+$("form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var nome = $("nome").value.trim(), msg = $("msg").value.trim(), tel = $("tel").value.trim();
+  var s = selected(), ok = true;
+  $("e-nome").style.display = nome ? "none" : "block";
+  var noSrv = !s.list.length && !msg;
+  $("e-srv").style.display = noSrv ? "block" : "none";
+  if(!nome || noSrv) return;
+  var t = "Olá! Meu nome é " + nome + ".\n";
+  if(s.list.length) t += "Serviços: " + s.list.join(", ") + " (total estimado " + brl(s.total) + (s.tbd ? " + itens a combinar" : "") + ").\n";
+  if(msg) t += "Problema: " + msg + "\n";
+  if(tel) t += "Meu telefone: " + tel;
+  window.open(waLink(t.trim()), "_blank", "noopener");
+});
+
+/* detalhes de cada serviço (revise os textos conforme a realidade da sua assistência) */
+var S = {
+ manut:{n:"Manutenção",p:"Sob diagnóstico",chip:"Manutenção preventiva e corretiva",
+  proc:[["Recebimento e relato","Você conta os sintomas (lentidão, travamentos, desligamentos, barulhos) e registramos o estado do equipamento."],["Inspeção visual","Conferimos cabos, conectores, ventoinhas e sinais de poeira ou dano."],["Diagnóstico","Testes de memória, disco, temperatura e inicialização (BIOS) para achar a causa real."],["Orçamento e aprovação","Explicamos o problema e o valor. O serviço só começa com a sua aprovação."],["Execução","Correção, ajuste ou troca de componentes e software, conforme o caso."],["Teste final","Ligamos, testamos o desempenho e entregamos funcionando."]],
+  inc:["Manutenção preventiva (evitar falhas) e corretiva (resolver falhas)","Diagnóstico de hardware: placa-mãe, memória, disco e fonte","Verificação da BIOS e da inicialização do sistema","Orientações de uso e conservação do equipamento"],
+  dicas:["O prazo é informado depois do diagnóstico, antes de iniciar o serviço.","Traga carregador e cabos junto com o notebook.","Se possível, faça backup dos seus arquivos importantes.","Se for preciso trocar alguma peça, o valor é informado antes da troca."]},
+ format:{n:"Formatação",p:"R$ 80,00",chip:"Formatação",
+  proc:[["Backup","Com a sua autorização, copiamos os arquivos importantes antes de apagar qualquer coisa."],["Formatação do disco","Limpeza completa para eliminar lentidão, erros e programas indesejados."],["Reinstalação do sistema","Instalação limpa do sistema operacional."],["Drivers e atualizações","Instalamos os drivers e as atualizações para tudo funcionar direito."],["Programas básicos","Navegador, leitor de PDF e o essencial para o dia a dia."],["Teste e entrega","Verificamos o desempenho e devolvemos o computador pronto."]],
+  inc:["Backup dos arquivos (mediante autorização)","Reinstalação do sistema operacional","Drivers, atualizações e programas básicos","Redução de lentidão causada por software"],
+  dicas:["O tempo costuma ser de algumas horas e varia com a quantidade de arquivos.","Arquivos que não forem copiados antes serão perdidos, então avise o que é importante.","Anote suas senhas e contas (Microsoft, Google, e-mail) para entrar de novo.","A instalação do Windows ou do Office, se desejada, é um serviço à parte."]},
+ win:{n:"Instalação do Windows",p:"R$ 70,00",chip:"Instalação do Windows",
+  proc:[["Compatibilidade","Verificamos processador, memória e disco para escolher a versão adequada."],["Mídia de instalação","Preparamos o instalador do sistema."],["Instalação","Instalamos o Windows no computador."],["Ativação","Ativação com licença válida."],["Drivers e atualizações","Configuramos os drivers e atualizamos o sistema."],["Ajustes finais","Conta de usuário, privacidade e desempenho configurados para o seu uso."]],
+  inc:["Instalação e configuração completa do sistema","Ativação com licença válida","Drivers e atualizações","Ajustes de desempenho e privacidade"],
+  dicas:["Informe a versão que você prefere. Computadores mais antigos podem pedir uma versão mais leve.","Tenha a licença ou a chave em mãos, se já possuir.","Faça backup antes: instalar do zero apaga os dados do disco.","Geralmente é combinada com a formatação."]},
+ office:{n:"Microsoft Office",p:"R$ 50,00",chip:"Instalação do Office",
+  proc:[["Requisitos","Conferimos a versão do Windows e o espaço livre no disco."],["Instalação","Instalamos Word, Excel, PowerPoint e demais programas do pacote."],["Ativação","Entrada com a sua conta ou licença."],["Configuração","Idioma, corretor ortográfico e salvamento automático."],["Teste","Abrimos e salvamos documentos para garantir que tudo funciona."]],
+  inc:["Instalação do pacote Office","Configuração de idioma e corretor","Entrada na conta Microsoft","Teste de funcionamento"],
+  dicas:["Tenha em mãos a licença ou a conta Microsoft.","Sem licença, orientamos as opções disponíveis, inclusive versões online gratuitas.","O serviço é rápido e costuma ser feito no mesmo dia.","Ótimo para estudantes e pequenos negócios."]},
+ limp:{n:"Limpeza interna",p:"R$ 50,00",chip:"Limpeza interna",
+  proc:[["Desligar e desconectar","Tiramos da tomada e, se for notebook, removemos a bateria quando possível."],["Abertura segura","Abrimos o equipamento com as ferramentas certas e cuidado com a parte eletrônica."],["Remoção de poeira","Pincel, ar comprimido e aspiração adequada em placa, fontes e entradas de ar."],["Ventoinhas e dissipadores","Limpamos as peças que mais acumulam sujeira e causam aquecimento."],["Verificação","Olhamos o estado dos componentes e avisamos se a pasta térmica precisar de troca."],["Remontagem e teste","Fechamos, ligamos e acompanhamos a temperatura."]],
+  inc:["Limpeza de placa, ventoinhas e dissipadores","Verificação visual dos componentes","Teste de funcionamento após a limpeza","Aviso prévio se algo precisar de troca"],
+  dicas:["Recomendamos repetir a limpeza de tempos em tempos, conforme o ambiente e o uso.","Sinais de que precisa: ventoinha barulhenta, aquecimento e desligamentos sozinhos.","Se for necessário trocar a pasta térmica, avisamos antes.","Evite usar o notebook sobre cama ou sofá, pois isso bloqueia a ventilação."]},
+ conf:{n:"Configuração",p:"Sob consulta",chip:"Configuração de computadores",
+  proc:[["Conversa sobre o uso","Estudo, trabalho, jogos ou uso geral: configuramos para o que você precisa."],["Contas e ajustes","Criamos usuários e deixamos o sistema do seu jeito."],["Programas essenciais","Instalamos os aplicativos que você realmente usa."],["Segurança","Proteção e atualizações automáticas ativadas."],["Backup e orientações","Mostramos como guardar seus arquivos com segurança."],["Entrega explicada","Você recebe o computador pronto e com explicação do básico."]],
+  inc:["Configuração inicial de computador novo ou recém-formatado","Instalação dos programas do seu dia a dia","Ajustes de segurança e atualizações","Orientação básica de uso"],
+  dicas:["O valor depende do que será configurado e é informado no atendimento.","Conte para que você usa o computador, assim a configuração fica sob medida.","Pode ser combinada com Formatação, Windows e Office.","Ideal para quem comprou um equipamento novo e quer começar sem dor de cabeça."]}
+};
+var dlg = $("dlg"), cur = null, curTab = "proc";
+function render(){
+  var d = S[cur], h = "";
+  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.t === curTab); });
+  if(curTab === "proc"){ h = "<ol>" + d.proc.map(function(x){return "<li><b>" + x[0] + "</b><span>" + x[1] + "</span></li>";}).join("") + "</ol>"; }
+  else { h = "<ul>" + d[curTab].map(function(x){return "<li>" + x + "</li>";}).join("") + "</ul>"; }
+  $("db").innerHTML = h; $("db").scrollTop = 0;
+}
+document.querySelectorAll(".more").forEach(function(b){
+  b.addEventListener("click", function(){
+    cur = b.dataset.s; curTab = "proc";
+    $("dt").textContent = S[cur].n; $("dp").textContent = S[cur].p;
+    $("dadd").textContent = S[cur].chip ? "➕ Adicionar ao orçamento" : "💬 Perguntar sobre este serviço";
+    render(); dlg.showModal();
+  });
+});
+document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click", function(){ curTab = t.dataset.t; render(); }); });
+$("dx").addEventListener("click", function(){ dlg.close(); });
+$("dcl").addEventListener("click", function(){ dlg.close(); });
+dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
+$("dadd").addEventListener("click", function(){
+  var d = S[cur];
+  if(d.chip){ boxes.forEach(function(b){ if(b.dataset.n === d.chip) b.checked = true; }); updateTotal(); }
+  else if(!$("msg").value.trim()){ $("msg").value = "Gostaria de informações sobre: " + d.n + "."; }
+  dlg.close();
+  $("orcamento").scrollIntoView({behavior:"smooth"});
+});
+
+/* status aberto/fechado em horário de Brasília */
+function status(){
+  var now = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"}));
+  var d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+  var open = (d >= 1 && d <= 5 && h >= 8 && h < 17) || (d === 6 && h >= 8 && h < 12);
+  $("dot").className = "dot" + (open ? " on" : "");
+  $("stxt").textContent = open ? "Aberto agora" : "Fechado no momento";
+}
+status(); setInterval(status, 60000);
+
+/* animação ao rolar */
+var rv = document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } });
+  }, {threshold:.12});
+  rv.forEach(function(el){ io.observe(el); });
+} else { rv.forEach(function(el){ el.classList.add("in"); }); }
+</script>
+</body>
+</html>
